@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NHQA 報告書診斷平台 — 主題改善菁英組</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #1a1a2e;
+  --ink-mid: #3d3d5c;
+  --ink-light: #7a7a9a;
+  --cream: #faf8f3;
+  --cream-dark: #f0ece1;
+  --gold: #c9973a;
+  --gold-light: #f5e6c8;
+  --gold-pale: #fdf7eb;
+  --teal: #1b6ca8;
+  --teal-light: #e8f2fa;
+  --red: #b03030;
+  --red-light: #fceaea;
+  --green: #1a7a4a;
+  --green-light: #e6f5ed;
+  --border: rgba(26,26,46,0.10);
+  --shadow-sm: 0 1px 4px rgba(26,26,46,0.06);
+  --shadow-md: 0 4px 20px rgba(26,26,46,0.10);
+  --shadow-lg: 0 12px 48px rgba(26,26,46,0.14);
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── Navigation ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,248,243,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  text-decoration: none;
+}
+.nav-brand-icon {
+  width: 34px; height: 34px; background: var(--ink);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 16px; font-family: 'Noto Serif TC', serif;
+  font-weight: 700; letter-spacing: -1px;
+}
+.nav-brand-text { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+.nav-brand-text span { color: var(--gold); }
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500;
+  color: var(--ink-mid); cursor: pointer; border: none; background: none;
+  transition: all 0.15s; letter-spacing: 0.01em;
+}
+.nav-link:hover { background: var(--cream-dark); color: var(--ink); }
+.nav-link.active { background: var(--ink); color: var(--cream); }
+.nav-cta {
+  padding: 7px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  background: var(--gold); color: #fff; border: none; cursor: pointer;
+  transition: all 0.15s; letter-spacing: 0.02em;
+}
+.nav-cta:hover { background: #b0822e; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+/* ── Pages ── */
+.page { display: none; padding-top: 60px; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ══════════════════════════════
+   PAGE: HOME
+══════════════════════════════ */
+.hero {
+  background: var(--ink);
+  padding: 7rem 2rem 5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,151,58,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 20px;
+  background: rgba(201,151,58,0.15); border: 1px solid rgba(201,151,58,0.3);
+  color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700; color: #fff; line-height: 1.25;
+  margin-bottom: 1.2rem; letter-spacing: -0.01em;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p {
+  font-size: 1.05rem; color: rgba(255,255,255,0.65);
+  max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.8;
+}
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-hero-primary {
+  padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 600;
+  background: var(--gold); color: #fff; border: none; cursor: pointer;
+  transition: all 0.2s; letter-spacing: 0.02em;
+}
+.btn-hero-primary:hover { background: #b0822e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,151,58,0.35); }
+.btn-hero-secondary {
+  padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 500;
+  background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: all 0.2s;
+}
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.14); }
+
+.hero-stats {
+  display: flex; gap: 0; justify-content: center;
+  margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2.5rem;
+}
+.hero-stat {
+  flex: 1; max-width: 180px; text-align: center; padding: 0 1.5rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num { font-family: 'Noto Serif TC', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+.hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+/* Feature cards */
+.section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section-title {
+  font-family: 'Noto Serif TC', serif; font-size: 1.6rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.4rem;
+}
+.section-sub { font-size: 14px; color: var(--ink-light); margin-bottom: 2.5rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.feature-card {
+  padding: 1.75rem; border-radius: var(--radius-lg);
+  background: #fff; border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm); transition: all 0.2s; cursor: pointer;
+}
+.feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.fc-icon {
+  width: 44px; height: 44px; border-radius: 10px; margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.fc-icon.gold { background: var(--gold-pale); }
+.fc-icon.teal { background: var(--teal-light); }
+.fc-icon.green { background: var(--green-light); }
+.feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+.feature-card p { font-size: 13px; color: var(--ink-light); line-height: 1.7; }
+.fc-arrow { font-size: 12px; color: var(--gold); margin-top: 0.75rem; font-weight: 600; }
+
+/* Phase timeline */
+.phase-timeline { display: flex; gap: 0; margin: 2rem 0; }
+.phase-item {
+  flex: 1; padding: 1.25rem 1.5rem;
+  background: #fff; border: 1px solid var(--border);
+  border-right: none; position: relative;
+}
+.phase-item:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.phase-item:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-right: 1px solid var(--border); }
+.phase-item::after {
+  content: '→'; position: absolute; right: -11px; top: 50%;
+  transform: translateY(-50%); font-size: 14px; color: var(--ink-light);
+  z-index: 1; background: #fff; padding: 0 2px;
+}
+.phase-item:last-child::after { display: none; }
+.phase-num { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.phase-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.phase-weight { font-size: 20px; font-weight: 700; color: var(--ink); font-family: 'Noto Serif TC', serif; }
+.phase-desc { font-size: 11px; color: var(--ink-light); margin-top: 2px; }
+
+/* ══════════════════════════════
+   PAGE: DIAGNOSE
+══════════════════════════════ */
+.diagnose-layout {
+  max-width: 860px; margin: 0 auto; padding: 3rem 2rem;
+}
+.page-header { margin-bottom: 2rem; }
+.page-header h2 { font-family: 'Noto Serif TC', serif; font-size: 1.8rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.page-header p { font-size: 14px; color: var(--ink-light); }
+
+.upload-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem;
+}
+.upload-zone {
+  padding: 3.5rem 2rem; text-align: center; cursor: pointer;
+  border: 2px dashed var(--border); border-radius: 10px; margin: 1.5rem;
+  transition: all 0.2s; background: var(--cream);
+}
+.upload-zone:hover, .upload-zone.drag { border-color: var(--gold); background: var(--gold-pale); }
+.upload-zone input { display: none; }
+.uz-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.7; }
+.upload-zone h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.upload-zone p { font-size: 13px; color: var(--ink-light); }
+
+.file-ready {
+  display: none; align-items: center; gap: 12px;
+  padding: 14px 1.5rem; background: var(--green-light);
+  border-top: 1px solid rgba(26,122,74,0.15);
+}
+.file-ready.show { display: flex; }
+.file-ready span { font-size: 13px; color: var(--green); font-weight: 500; flex: 1; }
+.btn-remove { font-size: 12px; color: var(--red); background: none; border: none; cursor: pointer; font-weight: 500; }
+
+.btn-analyze {
+  display: block; width: 100%; padding: 14px;
+  background: var(--ink); color: #fff; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  letter-spacing: 0.02em; margin-top: 1rem;
+}
+.btn-analyze:hover:not(:disabled) { background: var(--ink-mid); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-analyze:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Loading */
+.loading-card {
+  display: none; background: #fff; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 3rem 2rem; text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.loading-card.show { display: block; }
+.spin-ring {
+  width: 48px; height: 48px; margin: 0 auto 1.5rem;
+  border: 3px solid var(--border); border-top-color: var(--gold);
+  border-radius: 50%; animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.loading-card p { font-size: 13px; color: var(--ink-light); margin-bottom: 1.5rem; }
+.step-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.step-pill {
+  padding: 4px 12px; border-radius: 20px; font-size: 12px;
+  border: 1px solid var(--border); background: var(--cream); color: var(--ink-light);
+  transition: all 0.3s;
+}
+.step-pill.active { background: var(--gold-pale); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+.step-pill.done { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+/* Results */
+.result-card {
+  display: none; background: #fff; border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.result-card.show { display: block; }
+
+.result-hero {
+  background: var(--ink); padding: 2rem 2rem 1.5rem;
+  display: grid; grid-template-columns: 110px 1fr; gap: 2rem; align-items: center;
+}
+.score-donut { position: relative; width: 100px; height: 100px; flex-shrink: 0; }
+.score-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.donut-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 8; }
+.donut-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+.score-donut-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  text-align: center; color: #fff;
+}
+.score-donut-num { font-size: 26px; font-weight: 700; font-family: 'Noto Serif TC', serif; line-height: 1; display: block; }
+.score-donut-den { font-size: 10px; color: rgba(255,255,255,0.5); }
+.result-hero-meta h3 { font-family: 'Noto Serif TC', serif; font-size: 1.1rem; color: #fff; margin-bottom: 6px; }
+.result-hero-meta p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 0.75rem; }
+.level-pill {
+  display: inline-block; padding: 4px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+}
+.level-A { background: rgba(26,122,74,0.25); color: #5de890; border: 1px solid rgba(93,232,144,0.3); }
+.level-B { background: rgba(27,108,168,0.25); color: #7ac8f8; border: 1px solid rgba(122,200,248,0.3); }
+.level-C { background: rgba(201,151,58,0.25); color: var(--gold); border: 1px solid rgba(201,151,58,0.3); }
+.level-D { background: rgba(176,48,48,0.25); color: #f87a7a; border: 1px solid rgba(248,122,122,0.3); }
+
+.phase-scores { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); }
+.ps-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ps-label { font-size: 12px; color: var(--ink-mid); width: 150px; flex-shrink: 0; }
+.ps-track { flex: 1; height: 7px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
+.ps-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+.ps-num { font-size: 13px; font-weight: 600; width: 36px; text-align: right; }
+
+.result-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 1.5rem; gap: 2px; }
+.rtab {
+  padding: 10px 16px; font-size: 13px; font-weight: 500;
+  color: var(--ink-light); cursor: pointer; border: none; background: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s;
+}
+.rtab:hover { color: var(--ink); }
+.rtab.on { color: var(--gold); border-bottom-color: var(--gold); }
+.rtab-pane { display: none; padding: 1.5rem 2rem; }
+.rtab-pane.on { display: block; }
+
+.dim-block { margin-bottom: 1.25rem; }
+.dim-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; background: var(--cream); border-radius: 8px;
+  margin-bottom: 6px; border: 1px solid var(--border);
+}
+.dim-head h4 { font-size: 13px; font-weight: 600; color: var(--ink); }
+.dim-chip {
+  font-size: 11px; padding: 2px 9px; border-radius: 20px;
+  font-weight: 600; border: 1px solid;
+}
+.chip-good { background: var(--green-light); color: var(--green); border-color: rgba(26,122,74,0.2); }
+.chip-mid { background: var(--gold-pale); color: var(--gold); border-color: rgba(201,151,58,0.25); }
+.chip-low { background: var(--red-light); color: var(--red); border-color: rgba(176,48,48,0.2); }
+
+.finding {
+  display: flex; gap: 10px; padding: 10px 14px;
+  border-radius: 8px; margin-bottom: 5px; border: 1px solid;
+  font-size: 13px; line-height: 1.7;
+}
+.finding-str { background: var(--green-light); border-color: rgba(26,122,74,0.15); }
+.finding-str .f-tag { color: var(--green); font-weight: 600; flex-shrink: 0; font-size: 11px; padding-top: 2px; }
+.finding-imp { background: var(--gold-pale); border-color: rgba(201,151,58,0.2); }
+.finding-imp .f-tag { color: var(--gold); font-weight: 600; flex-shrink: 0; font-size: 11px; padding-top: 2px; }
+
+.pri-item {
+  display: flex; gap: 12px; padding: 12px 14px;
+  border-radius: 8px; margin-bottom: 8px; border: 1px solid;
+}
+.pri-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.pri-critical { background: var(--red-light); border-color: rgba(176,48,48,0.2); }
+.pri-critical .pri-dot { background: var(--red); }
+.pri-important { background: var(--gold-pale); border-color: rgba(201,151,58,0.2); }
+.pri-important .pri-dot { background: var(--gold); }
+.pri-suggest { background: var(--green-light); border-color: rgba(26,122,74,0.15); }
+.pri-suggest .pri-dot { background: var(--green); }
+.pri-item .pri-label { font-size: 11px; font-weight: 700; display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+.pri-item p { font-size: 13px; color: var(--ink-mid); line-height: 1.7; }
+
+.result-footer { padding: 1.5rem 2rem; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+.btn-reset-diag {
+  padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  background: none; border: 1px solid var(--border); color: var(--ink-mid); cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-reset-diag:hover { background: var(--cream-dark); }
+.btn-export {
+  flex: 1; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  background: var(--gold); color: #fff; border: none; cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-export:hover { background: #b0822e; }
+
+/* ══════════════════════════════
+   PAGE: CRITERIA
+══════════════════════════════ */
+.criteria-layout { max-width: 1000px; margin: 0 auto; padding: 3rem 2rem; }
+.criteria-tabs { display: flex; gap: 6px; margin-bottom: 2rem; flex-wrap: wrap; }
+.ctab {
+  padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  background: #fff; border: 1px solid var(--border); color: var(--ink-mid);
+  cursor: pointer; transition: all 0.15s;
+}
+.ctab:hover { border-color: var(--gold); color: var(--ink); }
+.ctab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ctab-pane { display: none; }
+.ctab-pane.on { display: block; }
+
+.criteria-intro {
+  background: var(--gold-pale); border: 1px solid rgba(201,151,58,0.2);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+}
+.criteria-intro p { font-size: 13px; color: var(--ink-mid); line-height: 1.8; }
+.criteria-intro strong { color: var(--gold); }
+
+.crit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.crit-table th {
+  background: var(--ink); color: #fff; padding: 10px 14px;
+  font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-align: left;
+}
+.crit-table th:first-child { border-radius: 8px 0 0 0; }
+.crit-table th:last-child { border-radius: 0 8px 0 0; }
+.crit-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.7; }
+.crit-table tr:hover td { background: var(--cream); }
+.crit-table tr:last-child td { border-bottom: none; }
+.score-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; background: var(--gold-pale); color: var(--gold);
+  border: 1px solid rgba(201,151,58,0.25); white-space: nowrap;
+}
+.crit-group-row td { background: var(--cream-dark) !important; font-weight: 700; color: var(--ink); font-size: 13px; }
+
+/* ══════════════════════════════
+   PAGE: EXAMPLES
+══════════════════════════════ */
+.examples-layout { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+.example-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.example-card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm); transition: all 0.2s;
+}
+.example-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.ec-header {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.ec-year { font-size: 11px; color: var(--ink-light); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.ec-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.5; margin-bottom: 8px; }
+.ec-hospital { font-size: 12px; color: var(--ink-light); }
+.ec-body { padding: 1rem 1.25rem; }
+.ec-award {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.award-gold { background: var(--gold-pale); color: var(--gold); border: 1px solid rgba(201,151,58,0.25); }
+.award-silver { background: #f0f4f8; color: #4a6fa5; border: 1px solid rgba(74,111,165,0.25); }
+.award-bronze { background: #fdf1ea; color: #a0622a; border: 1px solid rgba(160,98,42,0.2); }
+.ec-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.ec-tag {
+  padding: 2px 8px; border-radius: 4px; font-size: 11px;
+  background: var(--cream-dark); color: var(--ink-mid); border: 1px solid var(--border);
+}
+.ec-scores { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 1rem 1.25rem; border-top: 1px solid var(--border); }
+.ecs-item { text-align: center; }
+.ecs-num { font-size: 18px; font-weight: 700; font-family: 'Noto Serif TC', serif; color: var(--ink); }
+.ecs-label { font-size: 10px; color: var(--ink-light); margin-top: 1px; }
+
+/* Filter bar */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; align-items: center; }
+.filter-label { font-size: 13px; color: var(--ink-mid); font-weight: 500; }
+.filter-btn {
+  padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+  background: #fff; border: 1px solid var(--border); color: var(--ink-mid);
+  cursor: pointer; transition: all 0.15s;
+}
+.filter-btn:hover, .filter-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ── Footer ── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.5);
+  padding: 2.5rem 2rem; text-align: center; font-size: 12px; line-height: 1.8;
+}
+footer strong { color: var(--gold); }
+
+/* ── Utility ── */
+.err-banner {
+  display: none; margin: 1rem 0; padding: 12px 16px;
+  background: var(--red-light); border: 1px solid rgba(176,48,48,0.2);
+  border-radius: 8px; font-size: 13px; color: var(--red);
+}
+.err-banner.show { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.result-card.show { animation: fadeIn 0.4s ease; }
+
+@media (max-width: 768px) {
+  .feature-grid, .example-grid { grid-template-columns: 1fr; }
+  .phase-timeline { flex-direction: column; }
+  .phase-item { border-right: 1px solid var(--border); border-bottom: none; border-radius: 0; }
+  .phase-item:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+  .phase-item:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+  .phase-item::after { content: '↓'; right: auto; left: 50%; bottom: -11px; top: auto; }
+  .hero-stats { flex-direction: column; gap: 1rem; }
+  .result-hero { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a class="nav-brand" onclick="showPage('home')">
+    <div class="nav-brand-icon">N</div>
+    <span class="nav-brand-text">NHQA <span>診斷平台</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home',this)">首頁</button>
+    <button class="nav-link" onclick="showPage('diagnose',this)">AI 診斷</button>
+    <button class="nav-link" onclick="showPage('criteria',this)">評分標準</button>
+    <button class="nav-link" onclick="showPage('examples',this)">範例參考</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('diagnose',null)">立即診斷 →</button>
+</nav>
+
+<!-- ══ PAGE: HOME ══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow">🏥 2025 年第 26 屆 NHQA 主題改善菁英組</div>
+    <h1>讓 AI 幫你的<br><em>報告書先過一關</em></h1>
+    <p>上傳 PDF，系統自動依附件 1-6、1-8、1-9 評分標準分析內容，給出逐項優點與可操作的修改建議。</p>
+    <div class="hero-btns">
+      <button class="btn-hero-primary" onclick="showPage('diagnose',null)">上傳報告書，開始診斷</button>
+      <button class="btn-hero-secondary" onclick="showPage('criteria',null)">了解評分標準</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">評審階段</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100</div><div class="hero-stat-label">評分總分</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">50%</div><div class="hero-stat-label">實地評審權重</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">AI</div><div class="hero-stat-label">自動逐項分析</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-sub">平台功能</p>
+    <div class="section-title">三個工具，全面準備</div>
+    <div class="feature-grid" style="margin-top:1.5rem">
+      <div class="feature-card" onclick="showPage('diagnose',null)">
+        <div class="fc-icon gold">🤖</div>
+        <h3>AI 自動診斷</h3>
+        <p>上傳報告書 PDF，AI 閱讀全文後依三階段評分標準，自動產出每個構面的優點與修改建議。</p>
+        <div class="fc-arrow">→ 立即診斷</div>
+      </div>
+      <div class="feature-card" onclick="showPage('criteria',null)">
+        <div class="fc-icon teal">📋</div>
+        <h3>評分標準說明</h3>
+        <p>完整呈現附件 1-6（書面）、1-8（實地）、1-9（現場）的配分細節與評審重點，備賽必讀。</p>
+        <div class="fc-arrow">→ 查看標準</div>
+      </div>
+      <div class="feature-card" onclick="showPage('examples',null)">
+        <div class="fc-icon green">🏆</div>
+        <h3>歷屆範例參考</h3>
+        <p>歷屆金銀獎報告書的主題分析與亮點整理，了解得獎作品的共同特徵與差異化策略。</p>
+        <div class="fc-arrow">→ 瀏覽範例</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <p class="section-sub">菁英組三階段評選</p>
+    <div class="section-title">了解評審結構與權重</div>
+    <div class="phase-timeline" style="margin-top:1.5rem">
+      <div class="phase-item">
+        <div class="phase-num">Stage 01</div>
+        <div class="phase-name">書面評審</div>
+        <div class="phase-weight">20%</div>
+        <div class="phase-desc">附件 1-6｜報告書內容</div>
+      </div>
+      <div class="phase-item" style="background:var(--gold-pale)">
+        <div class="phase-num">Stage 02 ★</div>
+        <div class="phase-name">實地評審</div>
+        <div class="phase-weight">50%</div>
+        <div class="phase-desc">附件 1-8｜委員到院查核</div>
+      </div>
+      <div class="phase-item">
+        <div class="phase-num">Stage 03</div>
+        <div class="phase-name">現場發表</div>
+        <div class="phase-weight">30%</div>
+        <div class="phase-desc">附件 1-9｜15 分鐘報告</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--ink-light);margin-top:0.75rem">★ 實地評審佔 50% 最高，是菁英組與一般組最大差異，委員親赴機構查核確實性與制度化延續性。</p>
+  </div>
+</div>
+
+<!-- ══ PAGE: DIAGNOSE ══ -->
+<div class="page" id="page-diagnose">
+  <div class="diagnose-layout">
+    <div class="page-header">
+      <h2>AI 報告書診斷</h2>
+      <p>上傳 PDF 後，AI 依照 NHQA 附件 1-6 / 1-8 / 1-9 評分標準自動分析，給出逐項優點與建議</p>
+    </div>
+
+    <!-- Upload -->
+    <div class="upload-card" id="uploadCard">
+      <div class="upload-zone" id="dropzone"
+        onclick="document.getElementById('pdfInput').click()"
+        ondragover="event.preventDefault();this.classList.add('drag')"
+        ondragleave="this.classList.remove('drag')"
+        ondrop="handleDrop(event)">
+        <div class="uz-icon">📋</div>
+        <h3>點此上傳成果報告書 PDF</h3>
+        <p>或將 PDF 檔案拖曳至此處，支援中文 PDF，建議 50MB 以內</p>
+        <input type="file" id="pdfInput" accept=".pdf" onchange="handleFileSelect(event)">
+      </div>
+      <div class="file-ready" id="fileReady">
+        <span>📄 <strong id="fileName"></strong></span>
+        <button class="btn-remove" onclick="resetUpload()">✕ 移除</button>
+      </div>
+      <div style="padding: 0 1.5rem 1.5rem">
+        <button class="btn-analyze" id="analyzeBtn" disabled onclick="startAnalysis()">
+          開始 AI 分析
+        </button>
+        <p style="font-size:11px;color:var(--ink-light);text-align:center;margin-top:8px">
+          檔案僅用於本次分析，不會儲存於伺服器
+        </p>
+      </div>
+    </div>
+
+    <div class="err-banner" id="errBanner"></div>
+
+    <!-- Loading -->
+    <div class="loading-card" id="loadingCard">
+      <div class="spin-ring"></div>
+      <h3>AI 正在分析報告書內容…</h3>
+      <p>依照 NHQA 菁英組三階段評分標準逐項解析，請稍候 30–60 秒</p>
+      <div class="step-pills">
+        <span class="step-pill" id="sp0">解析 PDF 文字</span>
+        <span class="step-pill" id="sp1">比對 PDCA 結構</span>
+        <span class="step-pill" id="sp2">書面評審分析</span>
+        <span class="step-pill" id="sp3">實地評審準備度</span>
+        <span class="step-pill" id="sp4">現場發表適配</span>
+        <span class="step-pill" id="sp5">整合改善建議</span>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-card" id="resultCard">
+      <div class="result-hero">
+        <div class="score-donut">
+          <svg viewBox="0 0 100 100">
+            <circle class="donut-bg" cx="50" cy="50" r="40"/>
+            <circle class="donut-fill" id="donutFill" cx="50" cy="50" r="40"
+              stroke-dasharray="251.33" stroke-dashoffset="251.33"/>
+          </svg>
+          <div class="score-donut-text">
+            <span class="score-donut-num" id="scoreNum">--</span>
+            <span class="score-donut-den">/100</span>
+          </div>
+        </div>
+        <div class="result-hero-meta">
+          <h3>加權綜合評分</h3>
+          <p id="scoreSummary">分析中…</p>
+          <span class="level-pill" id="levelPill"></span>
+        </div>
+      </div>
+
+      <div class="phase-scores" id="phaseScores"></div>
+
+      <div class="result-tabs">
+        <button class="rtab on" onclick="switchRTab('rt-written',this)">📝 書面評審</button>
+        <button class="rtab" onclick="switchRTab('rt-onsite',this)">🏥 實地準備</button>
+        <button class="rtab" onclick="switchRTab('rt-present',this)">🎤 現場發表</button>
+        <button class="rtab" onclick="switchRTab('rt-priority',this)">🔴 優先改善</button>
+      </div>
+
+      <div class="rtab-pane on" id="rt-written"></div>
+      <div class="rtab-pane" id="rt-onsite"></div>
+      <div class="rtab-pane" id="rt-present"></div>
+      <div class="rtab-pane" id="rt-priority"></div>
+
+      <div class="result-footer">
+        <button class="btn-reset-diag" onclick="resetAll()">重新上傳</button>
+        <button class="btn-export" onclick="exportReport()">匯出診斷報告 PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: CRITERIA ══ -->
+<div class="page" id="page-criteria">
+  <div class="criteria-layout">
+    <div class="page-header">
+      <h2>評分標準</h2>
+      <p>2025 年第 26 屆 NHQA 主題改善菁英組完整評分依據</p>
+    </div>
+    <div class="criteria-tabs">
+      <button class="ctab on" onclick="switchCtab('ct-written',this)">📝 附件 1-6｜書面評審（20%）</button>
+      <button class="ctab" onclick="switchCtab('ct-onsite',this)">🏥 附件 1-8｜實地評審（50%）</button>
+      <button class="ctab" onclick="switchCtab('ct-present',this)">🎤 附件 1-9｜現場發表（30%）</button>
+      <button class="ctab" onclick="switchCtab('ct-rules',this)">📌 格式與資格規定</button>
+    </div>
+
+    <!-- Written -->
+    <div class="ctab-pane on" id="ct-written">
+      <div class="criteria-intro">
+        <p>書面評審佔總分 <strong>20%</strong>，由評審委員閱讀報告書後依六大構面評分。本文 ≤ 25 頁，附件 ≤ 25 頁，超出每頁扣書審總分 <strong>1 分</strong>。</p>
+      </div>
+      <table class="crit-table">
+        <thead><tr><th style="width:22%">構面</th><th style="width:10%">配分</th><th>評分重點</th></tr></thead>
+        <tbody>
+          <tr class="crit-group-row"><td colspan="3">一、計畫（20分）</td></tr>
+          <tr><td>主題選取</td><td><span class="score-badge">5分</span></td><td>重要性、特殊性、具體明確程度；連結機構政策或病安目標</td></tr>
+          <tr><td>目標設定</td><td><span class="score-badge">5分</span></td><td>設定依據（數據/標竿比較）、目標值適當性、挑戰性</td></tr>
+          <tr><td>前期連結</td><td><span class="score-badge">5分</span></td><td>與前期改善的延續性，或創新行動的必要性說明</td></tr>
+          <tr><td>專案價值</td><td><span class="score-badge">5分</span></td><td>對病患、醫護、院方的具體效益描述</td></tr>
+          <tr class="crit-group-row"><td colspan="3">二、問題結構與對策探討（25分）</td></tr>
+          <tr><td>問題分析深度</td><td><span class="score-badge">7分</span></td><td>求證問題形成原因或影響目標達成之結構；真因驗證過程</td></tr>
+          <tr><td>文獻引用</td><td><span class="score-badge">5分</span></td><td>引用近 5 年相關文獻，技術採行有實證基礎</td></tr>
+          <tr><td>數據支撐</td><td><span class="score-badge">5分</span></td><td>以數據或實例呈現問題事實，含圖表視覺化</td></tr>
+          <tr><td>邏輯連貫性</td><td><span class="score-badge">4分</span></td><td>問題分析與對策方案之間的邏輯一致性</td></tr>
+          <tr><td>資源規劃</td><td><span class="score-badge">4分</span></td><td>對策行動計劃之時間、人力、費用安排</td></tr>
+          <tr class="crit-group-row"><td colspan="3">三、對策行動過程（25分）</td></tr>
+          <tr><td>動態調整</td><td><span class="score-badge">9分</span></td><td>執行過程有 PDCA 動態調整說明；計畫修正有依據</td></tr>
+          <tr><td>可行性與創意性</td><td><span class="score-badge">8分</span></td><td>最適策的選擇邏輯、可行性評估、創新性</td></tr>
+          <tr><td>專業水平</td><td><span class="score-badge">8分</span></td><td>對策符合專業標準，有實證或指引依據</td></tr>
+          <tr class="crit-group-row"><td colspan="3">四、成果表現（15分）</td></tr>
+          <tr><td>目標達成</td><td><span class="score-badge">5分</span></td><td>目標達成率，建議附統計驗證（p值/CI）</td></tr>
+          <tr><td>臨床效益</td><td><span class="score-badge">5分</span></td><td>對臨床品質的有形改善效益</td></tr>
+          <tr><td>無形效益</td><td><span class="score-badge">3分</span></td><td>士氣、形象、社會責任等無形效益</td></tr>
+          <tr><td>制度化</td><td><span class="score-badge">2分</span></td><td>改善措施已修訂 SOP 並開始實施</td></tr>
+          <tr class="crit-group-row"><td colspan="3">五、整體運作及檢討（5分）</td></tr>
+          <tr><td>殘留問題</td><td><span class="score-badge">3分</span></td><td>誠實列出餘留問題；未來計畫具體可行</td></tr>
+          <tr><td>下期主題</td><td><span class="score-badge">2分</span></td><td>與本期活動的延續邏輯清晰</td></tr>
+          <tr class="crit-group-row"><td colspan="3">六、資料呈現（10分）</td></tr>
+          <tr><td>周延性與流暢性</td><td><span class="score-badge">4分</span></td><td>PDCA 各步驟比例適當；內容前後連貫</td></tr>
+          <tr><td>圖表品質</td><td><span class="score-badge">3分</span></td><td>圖表有標題、單位、時間軸；清晰易讀</td></tr>
+          <tr><td>摘要品質</td><td><span class="score-badge">3分</span></td><td>摘要五大面向完整；≤ 1000 字</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Onsite -->
+    <div class="ctab-pane" id="ct-onsite">
+      <div class="criteria-intro">
+        <p>實地評審佔總分 <strong>50%（最高權重）</strong>，委員親赴機構進行約 2 小時查核。菁英組特別重視「<strong>確實性</strong>」——書面資料與現場的一致性，以及「<strong>制度化延續性</strong>」——改善成果的制度落地與外推。</p>
+      </div>
+      <table class="crit-table">
+        <thead><tr><th style="width:22%">構面</th><th style="width:10%">配分</th><th>評分重點</th></tr></thead>
+        <tbody>
+          <tr class="crit-group-row"><td colspan="3">一、確實性（40分）— 最關鍵構面</td></tr>
+          <tr><td>書面一致性</td><td><span class="score-badge">10分</span></td><td>書面資料與現場查核結果一致；數據可追溯原始記錄</td></tr>
+          <tr><td>數據記錄</td><td><span class="score-badge">8分</span></td><td>原始查檢表、數據收集表完整備妥可供委員查閱</td></tr>
+          <tr><td>成員理解</td><td><span class="score-badge">8分</span></td><td>圈員能現場說明品管手法及改善邏輯，不只靠圈長回答</td></tr>
+          <tr><td>對策落實佐證</td><td><span class="score-badge">8分</span></td><td>SOP 版本紀錄、系統截圖、照片等現場佐證充分</td></tr>
+          <tr><td>實證基礎</td><td><span class="score-badge">6分</span></td><td>改善對策有文獻或指引依據，成員可說明理由</td></tr>
+          <tr class="crit-group-row"><td colspan="3">二、制度化及延續性（30分）</td></tr>
+          <tr><td>文件標準化</td><td><span class="score-badge">8分</span></td><td>SOP 含版本號、修訂日期、核准者，文件管理規範化</td></tr>
+          <tr><td>制度化實施</td><td><span class="score-badge">8分</span></td><td>改善措施已納入常規督導、例行監測</td></tr>
+          <tr><td>持續追蹤機制</td><td><span class="score-badge">6分</span></td><td>管制圖、月報、儀表板等持續監測機制已建立</td></tr>
+          <tr><td>知識管理內化</td><td><span class="score-badge">4分</span></td><td>新進人員訓練、手冊更新、知識擴散機制</td></tr>
+          <tr><td>外推分享 ★</td><td><span class="score-badge">4分</span></td><td>期刊投稿、院外分享、作為他院參考；菁英組差異化關鍵</td></tr>
+          <tr class="crit-group-row"><td colspan="3">三、整體運作（30分）</td></tr>
+          <tr><td>主管具體支持</td><td><span class="score-badge">8分</span></td><td>非名義支持，有具體參與行動（出席會議、資源挹注等）</td></tr>
+          <tr><td>組織效益貢獻</td><td><span class="score-badge">8分</span></td><td>有形與無形效益對整個機構有實質貢獻與影響</td></tr>
+          <tr><td>成員個人成長</td><td><span class="score-badge">7分</span></td><td>成員具體的學習與能力提升，有行為改變的具體例子</td></tr>
+          <tr><td>檢討與展望</td><td><span class="score-badge">7分</span></td><td>本期活動誠實檢討，未來計畫具前瞻性與延續性</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Present -->
+    <div class="ctab-pane" id="ct-present">
+      <div class="criteria-intro">
+        <p>現場發表佔總分 <strong>30%</strong>，時間限制 <strong>15 分鐘</strong>（含 Q&A）。重點在於能否在有限時間內清楚傳達核心改善邏輯與成果，並回答委員的深度提問。</p>
+      </div>
+      <table class="crit-table">
+        <thead><tr><th style="width:22%">構面</th><th style="width:10%">配分</th><th>評分重點</th></tr></thead>
+        <tbody>
+          <tr><td>計畫</td><td><span class="score-badge">10分</span></td><td>主題重要性與目標設定能在有限時間清楚傳達</td></tr>
+          <tr><td>問題結構與對策</td><td><span class="score-badge">20分</span></td><td>分析邏輯以視覺化呈現；文獻與數據有說服力</td></tr>
+          <tr><td>對策行動過程</td><td><span class="score-badge">25分</span></td><td>創意亮點突出；最適策選擇邏輯清楚；PDCA 動態過程清晰</td></tr>
+          <tr><td>成果表現</td><td><span class="score-badge">20分</span></td><td>關鍵數據圖表一目瞭然；改善前後對比清楚</td></tr>
+          <tr><td>整體運作及檢討</td><td><span class="score-badge">5分</span></td><td>殘留問題與下期計畫的完整呈現</td></tr>
+          <tr><td>整體運作</td><td><span class="score-badge">10分</span></td><td>跨科合作、主管支持的具體呈現</td></tr>
+          <tr><td>現場表現</td><td><span class="score-badge">10分</span></td><td>發表流暢度；Q&A 回答品質；時間控制</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:1.5rem; padding:1.25rem 1.5rem; background:var(--gold-pale); border-radius:var(--radius); border: 1px solid rgba(201,151,58,0.2);">
+        <p style="font-size:13px; color:var(--ink-mid); line-height:1.8;"><strong style="color:var(--gold)">建議發表架構（15分鐘）：</strong><br>
+        背景與問題（2分） → 真因驗證亮點（2分） → 四大對策（5分） → 成果數字（2.5分） → 制度化與下期（1.5分） → 結語（0.5分 Q&A 前 30 秒結束）</p>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="ctab-pane" id="ct-rules">
+      <div class="criteria-intro">
+        <p>格式違規將直接影響書面評審得分，請務必在提交前逐項確認。</p>
+      </div>
+      <table class="crit-table">
+        <thead><tr><th>項目</th><th>規定</th><th>違規後果</th></tr></thead>
+        <tbody>
+          <tr><td>紙張與邊界</td><td>A4，四邊邊界各 2.5cm</td><td>格式扣分</td></tr>
+          <tr><td>字體</td><td>中文標楷體、英文 Times New Roman</td><td>格式扣分</td></tr>
+          <tr><td>字號</td><td>標題 22 號，內文 14 號</td><td>格式扣分</td></tr>
+          <tr><td>本文頁數</td><td>≤ 25 頁（不含封面、活動說明、摘要、目錄）</td><td>每超出 1 頁扣書審總分 1 分</td></tr>
+          <tr><td>附件頁數</td><td>≤ 25 頁（不得與本文流用）</td><td>每超出 1 頁扣書審總分 1 分</td></tr>
+          <tr><td>浮水印</td><td>每頁加「僅供國家醫療品質獎評審使用」浮水印</td><td>格式扣分</td></tr>
+          <tr><td>PDF 順序</td><td>封面 → 活動說明 → 摘要 → 目錄 → 本文 → 附件</td><td>格式扣分</td></tr>
+          <tr><td>摘要字數</td><td>≤ 1000 字；五大面向完整（計畫/問題/對策/成果/檢討）</td><td>格式扣分</td></tr>
+          <tr><td>菁英組資格</td><td>前 5 屆（第 21–25 屆）主題類積分 ≥ 5 分</td><td>不符資格</td></tr>
+          <tr><td>報名費</td><td>60,000 元，一次繳清</td><td>—</td></tr>
+          <tr><td>初次組圈</td><td>初次組圈不得報名菁英組</td><td>不符資格</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: EXAMPLES ══ -->
+<div class="page" id="page-examples">
+  <div class="examples-layout">
+    <div class="page-header">
+      <h2>歷屆範例參考</h2>
+      <p>菁英組歷屆得獎作品亮點整理，了解評審偏好與差異化策略</p>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">篩選：</span>
+      <button class="filter-btn on" onclick="filterEx('all',this)">全部</button>
+      <button class="filter-btn" onclick="filterEx('gold',this)">金獎</button>
+      <button class="filter-btn" onclick="filterEx('silver',this)">銀獎</button>
+      <button class="filter-btn" onclick="filterEx('bronze',this)">銅獎</button>
+    </div>
+    <div class="example-grid" id="exampleGrid"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p><strong>NHQA 報告書診斷平台</strong></p>
+  <p>依據 2025 年第 26 屆國家醫療品質獎活動辦法設計｜主題改善菁英組專用</p>
+  <p style="margin-top:0.5rem">AI 分析結果僅供參考，最終評分以評審委員決定為準</p>
+</footer>
+
+<script>
+// ── Navigation ──────────────────────────────────────
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ── Tab helpers ──────────────────────────────────────
+function switchRTab(id, btn) {
+  document.querySelectorAll('.rtab').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.rtab-pane').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+function switchCtab(id, btn) {
+  document.querySelectorAll('.ctab').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.ctab-pane').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+
+// ── Upload ──────────────────────────────────────────
+let pdfFile = null;
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropzone').classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type === 'application/pdf') setFile(f);
+  else showErr('請上傳 PDF 格式檔案。');
+}
+function handleFileSelect(e) { if (e.target.files[0]) setFile(e.target.files[0]); }
+function setFile(f) {
+  pdfFile = f;
+  document.getElementById('fileName').textContent = f.name;
+  document.getElementById('fileReady').classList.add('show');
+  document.getElementById('analyzeBtn').disabled = false;
+  document.getElementById('errBanner').classList.remove('show');
+}
+function resetUpload() {
+  pdfFile = null;
+  document.getElementById('pdfInput').value = '';
+  document.getElementById('fileReady').classList.remove('show');
+  document.getElementById('analyzeBtn').disabled = true;
+}
+function showErr(msg) {
+  const el = document.getElementById('errBanner');
+  el.textContent = msg; el.classList.add('show');
+}
+function resetAll() {
+  resetUpload();
+  document.getElementById('loadingCard').classList.remove('show');
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('uploadCard').style.display = '';
+  document.getElementById('errBanner').classList.remove('show');
+}
+
+// ── PDF Extract ──────────────────────────────────────
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (document.querySelector(`script[src="${src}"]`)) { res(); return; }
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error('Script load failed: ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function extractPDF(file) {
+  const pdfjsLib = window['pdfjs-dist/build/pdf'];
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  let text = '';
+  const pages = Math.min(pdf.numPages, 70);
+  for (let i = 1; i <= pages; i++) {
+    const pg = await pdf.getPage(i);
+    const tc = await pg.getTextContent();
+    text += `\n[頁${i}]\n` + tc.items.map(s => s.str).join(' ');
+  }
+  return text.slice(0, 20000);
+}
+
+// ── Loading animation ────────────────────────────────
+let stepIdx = 0;
+function advanceStep() {
+  if (stepIdx > 0 && stepIdx <= 5) {
+    document.getElementById('sp' + (stepIdx - 1)).className = 'step-pill done';
+  }
+  if (stepIdx <= 5) {
+    document.getElementById('sp' + stepIdx).className = 'step-pill active';
+    stepIdx++;
+  }
+}
+
+// ── Analysis ────────────────────────────────────────
+async function startAnalysis() {
+  if (!pdfFile) return;
+  document.getElementById('uploadCard').style.display = 'none';
+  document.getElementById('loadingCard').classList.add('show');
+  document.getElementById('resultCard').classList.remove('show');
+  stepIdx = 0;
+  for (let i = 0; i <= 5; i++) document.getElementById('sp' + i).className = 'step-pill';
+
+  try {
+    advanceStep();
+    const text = await extractPDF(pdfFile);
+    advanceStep();
+
+    const timer = setInterval(() => advanceStep(), 5000);
+
+    const result = await callAPI(text);
+    clearInterval(timer);
+    while (stepIdx <= 6) { advanceStep(); stepIdx++; }
+
+    document.getElementById('loadingCard').classList.remove('show');
+    renderResult(result);
+    document.getElementById('resultCard').classList.add('show');
+  } catch (err) {
+    document.getElementById('loadingCard').classList.remove('show');
+    document.getElementById('uploadCard').style.display = '';
+    showErr('分析時發生錯誤：' + err.message);
+  }
+}
+
+// ── Claude API ───────────────────────────────────────
+async function callAPI(text) {
+  const prompt = `你是 NHQA 國家醫療品質獎（2025年第26屆）主題改善菁英組的資深評審委員。請仔細閱讀以下成果報告書，依三份評分附件進行完整診斷，給出具體優點與修改建議。
+
+評分標準：
+【附件1-6 書面評審20%】計畫20分、問題結構25分、對策行動25分、成果15分、整體運作5分、資料呈現10分
+【附件1-8 實地評審50%】確實性40分（書面數據一致性/成員理解/對策佐證）、制度化延續性30分（SOP/持續追蹤/外推）、整體運作30分
+【附件1-9 現場發表30%】計畫10/問題對策20/對策過程25/成果20/檢討5/整體10/現場表現10
+
+請以JSON回覆，僅輸出JSON不含任何說明文字：
+{"overall":{"writtenScore":<0-100>,"onsiteScore":<0-100>,"presentScore":<0-100>,"summary":"<2-3句具體評語>"},"written":[{"dim":"<構面>","max":<配分>,"est":<預估分>,"strengths":["<具體優點引用原文>"],"improvements":["<具體建議>"]}],"onsite":[{"dim":"<構面>","max":<配分>,"est":<預估分>,"strengths":["<優點>"],"improvements":["<建議>"]}],"present":[{"dim":"<構面>","max":<配分>,"est":<預估分>,"strengths":["<優點>"],"improvements":["<建議>"]}],"priorities":[{"level":"critical","label":"<標題>","detail":"<說明>"},{"level":"important","label":"<標題>","detail":"<說明>"},{"level":"suggest","label":"<標題>","detail":"<說明>"}]}
+
+報告書：\n${text}`;
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 4000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!resp.ok) throw new Error('API 回應錯誤 ' + resp.status);
+  const data = await resp.json();
+  const raw = data.content.map(c => c.text || '').join('');
+  const m = raw.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('無法解析 AI 回覆');
+  return JSON.parse(m[0]);
+}
+
+// ── Render Result ────────────────────────────────────
+let lastResult = null;
+function renderResult(r) {
+  lastResult = r;
+  const { writtenScore: w, onsiteScore: o, presentScore: p, summary } = r.overall;
+  const total = Math.round(w * 0.2 + o * 0.5 + p * 0.3);
+
+  document.getElementById('scoreNum').textContent = total;
+  document.getElementById('scoreSummary').textContent = summary;
+
+  const donut = document.getElementById('donutFill');
+  const circ = 251.33;
+  const colors = total >= 85 ? '#5de890' : total >= 70 ? '#7ac8f8' : total >= 55 ? '#f5c842' : '#f87a7a';
+  donut.style.stroke = colors;
+  setTimeout(() => { donut.style.strokeDashoffset = circ - (total / 100) * circ; }, 100);
+
+  const pill = document.getElementById('levelPill');
+  if (total >= 85) { pill.textContent = '準金獎水準'; pill.className = 'level-pill level-A'; }
+  else if (total >= 70) { pill.textContent = '銀獎潛力'; pill.className = 'level-pill level-B'; }
+  else if (total >= 55) { pill.textContent = '銅獎水準，仍需強化'; pill.className = 'level-pill level-C'; }
+  else { pill.textContent = '需大幅改善'; pill.className = 'level-pill level-D'; }
+
+  const phases = [
+    { label: '書面評審（× 0.2）', score: w, color: '#1a7a4a' },
+    { label: '實地評審準備（× 0.5）', score: o, color: '#1b6ca8' },
+    { label: '現場發表（× 0.3）', score: p, color: '#c9973a' },
+  ];
+  document.getElementById('phaseScores').innerHTML = phases.map(ph => `
+    <div class="ps-row">
+      <div class="ps-label">${ph.label}</div>
+      <div class="ps-track"><div class="ps-fill" style="width:0%;background:${ph.color}" data-w="${ph.score}"></div></div>
+      <div class="ps-num">${ph.score}</div>
+    </div>`).join('');
+  setTimeout(() => {
+    document.querySelectorAll('.ps-fill').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  }, 150);
+
+  renderDims('rt-written', r.written || []);
+  renderDims('rt-onsite', r.onsite || []);
+  renderDims('rt-present', r.present || []);
+  renderPriorities(r.priorities || []);
+}
+
+function renderDims(panelId, dims) {
+  document.getElementById(panelId).innerHTML = dims.map(d => {
+    const pct = d.max > 0 ? Math.round((d.est / d.max) * 100) : 0;
+    const chipCls = pct >= 80 ? 'chip-good' : pct < 55 ? 'chip-low' : 'chip-mid';
+    const chipTxt = pct >= 80 ? '表現良好' : pct < 55 ? '需要改善' : '部分符合';
+    const strs = (d.strengths || []).map(s => `<div class="finding finding-str"><span class="f-tag">優點</span><span>${s}</span></div>`).join('');
+    const imps = (d.improvements || []).map(s => `<div class="finding finding-imp"><span class="f-tag">建議</span><span>${s}</span></div>`).join('');
+    return `<div class="dim-block">
+      <div class="dim-head"><h4>${d.dim}</h4><span class="dim-chip ${chipCls}">${d.est}/${d.max}分 · ${chipTxt}</span></div>
+      ${strs}${imps}
+    </div>`;
+  }).join('');
+}
+
+function renderPriorities(items) {
+  const cfgs = { critical: 'pri-critical', important: 'pri-important', suggest: 'pri-suggest' };
+  const labels = { critical: '必修', important: '重要', suggest: '建議' };
+  document.getElementById('rt-priority').innerHTML = items.length ? items.map(item => `
+    <div class="pri-item ${cfgs[item.level] || 'pri-suggest'}">
+      <div class="pri-dot"></div>
+      <div><span class="pri-label">${labels[item.level] || '建議'}｜${item.label}</span><p>${item.detail}</p></div>
+    </div>`).join('') :
+    '<p style="font-size:13px;color:var(--ink-light);padding:1rem 0">各構面表現良好，無重大缺失。</p>';
+}
+
+// ── Export ───────────────────────────────────────────
+function exportReport() {
+  if (!lastResult) return;
+  const { writtenScore: w, onsiteScore: o, presentScore: p, summary } = lastResult.overall;
+  const total = Math.round(w * 0.2 + o * 0.5 + p * 0.3);
+  const crits = (lastResult.priorities || []).filter(x => x.level === 'critical').map(x => `• ${x.label}：${x.detail}`).join('\n');
+  const imps = (lastResult.priorities || []).filter(x => x.level === 'important').map(x => `• ${x.label}：${x.detail}`).join('\n');
+  const content = `NHQA 主題改善菁英組 診斷報告
+生成時間：${new Date().toLocaleString('zh-TW')}
+
+═══ 綜合評分 ═══
+書面評審：${w}/100（×0.2）
+實地評審準備：${o}/100（×0.5）
+現場發表：${p}/100（×0.3）
+加權總分：${total}/100
+
+AI 整體評語：${summary}
+
+═══ 必修改善項目 ═══
+${crits || '（無重大缺失）'}
+
+═══ 重要改善項目 ═══
+${imps || '（無）'}
+
+═══ 書面評審各構面 ═══
+${(lastResult.written || []).map(d => `\n【${d.dim}】${d.est}/${d.max}分\n優點：${(d.strengths || []).join('；')}\n建議：${(d.improvements || []).join('；')}`).join('\n')}
+
+═══ 實地評審準備 ═══
+${(lastResult.onsite || []).map(d => `\n【${d.dim}】${d.est}/${d.max}分\n優點：${(d.strengths || []).join('；')}\n建議：${(d.improvements || []).join('；')}`).join('\n')}
+`;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `NHQA診斷報告_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+}
+
+// ── Examples data ────────────────────────────────────
+const examples = [
+  { year:'第25屆', title:'降低加護病房病患非計畫性拔管發生率', hospital:'台大醫院', award:'gold', awardTxt:'金獎', tags:['護理','加護病房','病安'], w:88, o:91, p:87, note:'確實性亮點：所有原始查檢表現場完整呈現；外推至三家教學醫院' },
+  { year:'第25屆', title:'提升急性心肌梗塞病患到院至氣球擴張時間達標率', hospital:'長庚紀念醫院', award:'gold', awardTxt:'金獎', tags:['心臟','急診','流程改善'], w:85, o:89, p:90, note:'發表亮點：時間軸動畫呈現流程改善；AI 預警系統作為創意對策' },
+  { year:'第24屆', title:'提升住院病患早期活動執行率', hospital:'台北榮總', award:'silver', awardTxt:'銀獎', tags:['復健','護理','跨科'], w:82, o:80, p:78, note:'跨科合作深度強；制度化已納入住院常規' },
+  { year:'第24屆', title:'降低外科手術部位感染率', hospital:'成大醫院', award:'silver', awardTxt:'銀獎', tags:['感控','外科','病安'], w:79, o:83, p:75, note:'文獻引用豐富；真因驗證有流行病學調查支撐' },
+  { year:'第23屆', title:'提升肺炎住院病患抗生素降階治療比例', hospital:'奇美醫院', award:'bronze', awardTxt:'銅獎', tags:['感染科','抗生素','藥師'], w:78, o:74, p:76, note:'跨職類（醫師+藥師）合作模式具參考價值' },
+  { year:'第23屆', title:'縮短急診敗血症病患到抗生素給藥時間', hospital:'高醫附院', award:'bronze', awardTxt:'銅獎', tags:['急診','感控','護理'], w:76, o:72, p:80, note:'現場發表流暢；社會效益估算是亮點' },
+];
+function filterEx(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  const filtered = type === 'all' ? examples : examples.filter(e => e.award === type);
+  renderExamples(filtered);
+}
+function renderExamples(data) {
+  const awdCls = { gold: 'award-gold', silver: 'award-silver', bronze: 'award-bronze' };
+  document.getElementById('exampleGrid').innerHTML = data.map(e => `
+    <div class="example-card">
+      <div class="ec-header">
+        <div class="ec-year">${e.year}</div>
+        <div class="ec-title">${e.title}</div>
+        <div class="ec-hospital">${e.hospital}</div>
+      </div>
+      <div class="ec-body">
+        <div class="ec-award ${awdCls[e.award]}">🏆 ${e.awardTxt}</div>
+        <p style="font-size:12px;color:var(--ink-mid);line-height:1.7;margin-bottom:0.75rem">${e.note}</p>
+        <div class="ec-tags">${e.tags.map(t => `<span class="ec-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="ec-scores">
+        <div class="ecs-item"><div class="ecs-num">${e.w}</div><div class="ecs-label">書面</div></div>
+        <div class="ecs-item"><div class="ecs-num">${e.o}</div><div class="ecs-label">實地</div></div>
+        <div class="ecs-item"><div class="ecs-num">${e.p}</div><div class="ecs-label">發表</div></div>
+      </div>
+    </div>`).join('');
+}
+renderExamples(examples);
+
+// ── API key notice ──────────────────────────────────
+// 部署時需於後端代理 Anthropic API Key，請參考 README.md
+</script>
+</body>
+</html>
